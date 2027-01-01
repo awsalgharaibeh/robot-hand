@@ -1,0 +1,16 @@
+partdown 3
+part "Micro servo 9 g" {
+  color "#2a62c9"
+  mass 9 g
+  bought
+  // rough: outline of a common 9 g servo, without its mounting tabs
+  sketch plan on xy { outline = rect(12.2 mm, 22.8 mm) }
+  body = extrude(plan, 23 mm)
+  sketch boss_plan on body.top { outline = circle(d: 11 mm, center: [0, 5.5 mm]) }
+  boss = extrude(boss_plan, 4 mm)
+  sketch arm on xy(27 mm) { outline = slot(from: [0, -6 mm], to: [0, 15 mm], width: 4 mm) }
+  horn = extrude(arm, 2 mm)
+  color horn.end "#eeeeee"
+  color horn.sides "#eeeeee"
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, -1], x: [1, 0, 0])
+}

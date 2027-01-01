@@ -1,0 +1,26 @@
+partdown 3
+part "Finger segment" {
+  material "PLA"
+  color "#33363d"
+  made by print
+  param len = 34 mm in 20..45 mm "Segment length"
+  param w = 16 mm in 14..18 mm "Finger width"
+  param d = 15 mm in 13..17 mm "Finger depth"
+  let r = d / 2
+  let tw = w * 0.4
+
+  sketch body_side on yz {
+    outline = rect(d, len - r - 0.6 mm, center: [0, (len + r + 0.6 mm) / 2]) + circle(r: r, center: [0, len])
+  }
+  body = extrude(body_side, w, both: true)
+  sketch tongue_side on yz { outline = slot(from: [0, 0], to: [0, r + 1.5 mm], width: d) }
+  tongue = extrude(tongue_side, tw, both: true)
+  sketch fork_side on yz { outline = rect(d * 2, d + 1.8 mm, center: [0, len + 0.1 mm]) }
+  fork = cut(fork_side, depth: tw + 0.5 mm, both: true)
+  sketch pin_side on yz { holes = repeat(circle(d: 1.9 mm), at: [[0, 0], [0, len]]) }
+  pins = cut(pin_side)
+  sketch lines on xy { holes = repeat(circle(d: 1.5 mm), at: [[0, -r + 2 mm], [0, r - 2 mm]]) }
+  tendons = cut(lines)
+  frame base = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+  frame top = place(origin: [0, 0, len], z: [1, 0, 0], x: [0, 1, 0])
+}

@@ -1,0 +1,25 @@
+partdown 3
+part "Forearm shell" {
+  material "PLA"
+  color "#33363d"
+  made by print
+  sketch section on xy { outline = rect(64 mm, 46 mm, corner: 10 mm) }
+  body = extrude(section, 150 mm, down: true)
+  hollow = shell(open: body.front, wall: 3 mm)
+  sketch cradle_plan on xz(-20.5 mm) {
+    outline = rect(16 mm, 27 mm, center: [-13 mm, -52 mm]) + rect(16 mm, 27 mm, center: [13 mm, -52 mm]) + rect(16 mm, 27 mm, center: [-15 mm, -108 mm]) + rect(16 mm, 27 mm, center: [0 mm, -108 mm]) + rect(16 mm, 27 mm, center: [15 mm, -108 mm]) - rect(12.6 mm, 23.4 mm, center: [-13 mm, -52 mm]) - rect(12.6 mm, 23.4 mm, center: [13 mm, -52 mm]) - rect(12.6 mm, 23.4 mm, center: [-15 mm, -108 mm]) - rect(12.6 mm, 23.4 mm, center: [0 mm, -108 mm]) - rect(12.6 mm, 23.4 mm, center: [15 mm, -108 mm])
+  }
+  cradles = extrude(cradle_plan, 12 mm)
+  sketch lines on xy { holes = repeat(circle(d: 2 mm), at: [[-15.6 mm, -5.5 mm], [-15.6 mm, 5.5 mm], [-5.2 mm, -5.5 mm], [-5.2 mm, 5.5 mm], [5.2 mm, -5.5 mm], [5.2 mm, 5.5 mm], [15.6 mm, -5.5 mm], [15.6 mm, 5.5 mm], [-22 mm, -5.5 mm], [-22 mm, 5.5 mm]]) }
+  tendons = cut(lines, depth: 10 mm, both: true)
+  sketch screw_plan on xy { holes = repeat(circle(d: 3.4 mm), at: [[-10.4 mm, 0], [10.4 mm, 0]]) }
+  screws = cut(screw_plan, depth: 10 mm, both: true)
+  sketch cable on xy(-150 mm) { exit = rect(14 mm, 8 mm, center: [0, 8 mm], corner: 3 mm) }
+  cable_exit = cut(cable, depth: 12 mm, both: true)
+  frame wrist = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame seat0 = place(origin: [-13 mm, 20 mm, -52 mm], z: [0, -1, 0], x: [1, 0, 0])
+  frame seat1 = place(origin: [13 mm, 20 mm, -52 mm], z: [0, -1, 0], x: [1, 0, 0])
+  frame seat2 = place(origin: [-15 mm, 20 mm, -108 mm], z: [0, -1, 0], x: [1, 0, 0])
+  frame seat3 = place(origin: [0 mm, 20 mm, -108 mm], z: [0, -1, 0], x: [1, 0, 0])
+  frame seat4 = place(origin: [15 mm, 20 mm, -108 mm], z: [0, -1, 0], x: [1, 0, 0])
+}

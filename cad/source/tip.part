@@ -1,0 +1,24 @@
+partdown 3
+part "Fingertip" {
+  material "PLA"
+  color "#33363d"
+  made by print
+  param len = 22 mm in 16..30 mm "Tip length"
+  param w = 16 mm in 14..18 mm "Finger width"
+  param d = 15 mm in 13..17 mm "Finger depth"
+  let r = d / 2
+  let tw = w * 0.4
+
+  sketch body_side on yz { outline = path([-r, r + 0.6 mm], line([r, r + 0.6 mm]), line([r, len - r]), arc([-r * 0.4, len], through: [r * 0.6, len - 1.2 mm]), line([-r, len - 4 mm])) }
+  body = extrude(body_side, w, both: true)
+  sketch tongue_side on yz { outline = slot(from: [0, 0], to: [0, r + 1.5 mm], width: d) }
+  tongue = extrude(tongue_side, tw, both: true)
+  sketch pin_side on yz { hole_pin = circle(d: 1.9 mm) }
+  pins = cut(pin_side)
+  sketch lines on xy { holes = repeat(circle(d: 1.5 mm), at: [[0, -r + 2 mm], [0, r - 2 mm]]) }
+  tendons = cut(lines)
+  // why: both tendons are knotted in this cross hole at the tip
+  sketch knot_side on xz { knot = circle(d: 3 mm, center: [0, len - 7 mm]) }
+  knot = cut(knot_side)
+  frame base = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+}

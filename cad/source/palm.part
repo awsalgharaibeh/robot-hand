@@ -1,0 +1,55 @@
+partdown 3
+part "Palm" {
+  material "PLA"
+  color "#33363d"
+  made by print
+  sketch face on xz { outline = polygon([[-27 mm, 0], [27 mm, 0], [38 mm, 40 mm], [37 mm, 63 mm], [-37 mm, 64 mm], [-38 mm, 40 mm]], corner: 4 mm) }
+  plate = extrude(face, 22 mm, both: true)
+  frame index = place(origin: [-28.5 mm, 0, 83 mm], z: [1, 0, 0], x: [0, 1, 0])
+  sketch index_side on index { outline = rect(15 mm, 26 mm, center: [0, -13.0 mm]) + circle(r: 7.5 mm) }
+  index_knuckle = extrude(index_side, 16 mm, both: true)
+  frame middle = place(origin: [-9.5 mm, 0, 87 mm], z: [1, 0, 0], x: [0, 1, 0])
+  sketch middle_side on middle { outline = rect(15 mm, 26 mm, center: [0, -13.0 mm]) + circle(r: 7.5 mm) }
+  middle_knuckle = extrude(middle_side, 16 mm, both: true)
+  frame ring = place(origin: [9.5 mm, 0, 84 mm], z: [1, 0, 0], x: [0, 1, 0])
+  sketch ring_side on ring { outline = rect(15 mm, 26 mm, center: [0, -13.0 mm]) + circle(r: 7.5 mm) }
+  ring_knuckle = extrude(ring_side, 16 mm, both: true)
+  frame little = place(origin: [28.5 mm, 0, 76 mm], z: [1, 0, 0], x: [0, 1, 0])
+  sketch little_side on little { outline = rect(15 mm, 26 mm, center: [0, -13.0 mm]) + circle(r: 7.5 mm) }
+  little_knuckle = extrude(little_side, 16 mm, both: true)
+  frame thumb = place(origin: [-47.5 mm, 0, 37.3 mm], z: [0.6428, 0, 0.7660], x: [0, 1, 0])
+  sketch thumb_side on thumb { outline = rect(15 mm, 24 mm, center: [0, -12.0 mm]) + circle(r: 7.5 mm) }
+  thumb_knuckle = extrude(thumb_side, 16 mm, both: true)
+  sketch index_gap on index { outline = rect(30 mm, 16.8 mm, center: [0, 0.1 mm]) }
+  index_slot = cut(index_gap, depth: 6.9 mm, both: true)
+  sketch index_bore on index { pin = circle(d: 1.9 mm) }
+  index_pin = cut(index_bore, depth: 18 mm, both: true)
+  sketch middle_gap on middle { outline = rect(30 mm, 16.8 mm, center: [0, 0.1 mm]) }
+  middle_slot = cut(middle_gap, depth: 6.9 mm, both: true)
+  sketch middle_bore on middle { pin = circle(d: 1.9 mm) }
+  middle_pin = cut(middle_bore, depth: 18 mm, both: true)
+  sketch ring_gap on ring { outline = rect(30 mm, 16.8 mm, center: [0, 0.1 mm]) }
+  ring_slot = cut(ring_gap, depth: 6.9 mm, both: true)
+  sketch ring_bore on ring { pin = circle(d: 1.9 mm) }
+  ring_pin = cut(ring_bore, depth: 18 mm, both: true)
+  sketch little_gap on little { outline = rect(30 mm, 16.8 mm, center: [0, 0.1 mm]) }
+  little_slot = cut(little_gap, depth: 6.9 mm, both: true)
+  sketch little_bore on little { pin = circle(d: 1.9 mm) }
+  little_pin = cut(little_bore, depth: 18 mm, both: true)
+  sketch thumb_gap on thumb { outline = rect(30 mm, 16.8 mm, center: [0, 0.1 mm]) }
+  thumb_slot = cut(thumb_gap, depth: 6.9 mm, both: true)
+  sketch thumb_bore on thumb { pin = circle(d: 1.9 mm) }
+  thumb_pin = cut(thumb_bore, depth: 18 mm, both: true)
+  index_front = cut(along: [[-28.50 mm, -5.5 mm, 75.00 mm], [-17.67 mm, -5.5 mm, 34 mm], [-15.6 mm, -5.5 mm, -2 mm]], d: 1.8 mm, bend: 6 mm)
+  index_back = cut(along: [[-28.50 mm, 5.5 mm, 75.00 mm], [-17.67 mm, 5.5 mm, 34 mm], [-15.6 mm, 5.5 mm, -2 mm]], d: 1.8 mm, bend: 6 mm)
+  middle_front = cut(along: [[-9.50 mm, -5.5 mm, 79.00 mm], [-5.89 mm, -5.5 mm, 34 mm], [-5.2 mm, -5.5 mm, -2 mm]], d: 1.8 mm, bend: 6 mm)
+  middle_back = cut(along: [[-9.50 mm, 5.5 mm, 79.00 mm], [-5.89 mm, 5.5 mm, 34 mm], [-5.2 mm, 5.5 mm, -2 mm]], d: 1.8 mm, bend: 6 mm)
+  ring_front = cut(along: [[9.50 mm, -5.5 mm, 76.00 mm], [5.89 mm, -5.5 mm, 34 mm], [5.2 mm, -5.5 mm, -2 mm]], d: 1.8 mm, bend: 6 mm)
+  ring_back = cut(along: [[9.50 mm, 5.5 mm, 76.00 mm], [5.89 mm, 5.5 mm, 34 mm], [5.2 mm, 5.5 mm, -2 mm]], d: 1.8 mm, bend: 6 mm)
+  little_front = cut(along: [[28.50 mm, -5.5 mm, 68.00 mm], [17.67 mm, -5.5 mm, 34 mm], [15.6 mm, -5.5 mm, -2 mm]], d: 1.8 mm, bend: 6 mm)
+  little_back = cut(along: [[28.50 mm, 5.5 mm, 68.00 mm], [17.67 mm, 5.5 mm, 34 mm], [15.6 mm, 5.5 mm, -2 mm]], d: 1.8 mm, bend: 6 mm)
+  thumb_front = cut(along: [[-41.37 mm, -5.5 mm, 32.16 mm], [-27.00 mm, -5.5 mm, 14 mm], [-22 mm, -5.5 mm, -2 mm]], d: 1.8 mm, bend: 6 mm)
+  thumb_back = cut(along: [[-41.37 mm, 5.5 mm, 32.16 mm], [-27.00 mm, 5.5 mm, 14 mm], [-22 mm, 5.5 mm, -2 mm]], d: 1.8 mm, bend: 6 mm)
+  screws = hole(plate.bottom, at: [[-10.4 mm, 0], [10.4 mm, 0]], d: 2.5 mm, depth: 14 mm)
+  frame wrist = place(origin: [0, 0, 0], z: [0, 0, -1], x: [1, 0, 0])
+}
