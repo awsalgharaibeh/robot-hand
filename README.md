@@ -59,3 +59,14 @@ Print one finger first and check the fit of the joints and the line channels. Th
 ## Code
 
 The Arduino sketch was written afterwards for this redesign. Upload it, open the Serial Monitor at 115200 baud and send `o`, `f`, `p`, `c` or `s <finger> <percent>`.
+
+## Wiring used by the sketch
+| Finger | Thumb | Index | Middle | Ring | Little |
+|---|---|---|---|---|---|
+| Arduino pin | 3 | 5 | 6 | 9 | 10 |
+
+Power the servos from a separate 5 V supply and connect its ground to the Arduino.
+
+---
+
+**Aws Gharaibeh** · Mechatronics engineering student · [All my projects](https://github.com/awsalgharaibeh) · [LinkedIn](https://www.linkedin.com/in/aws-gharaibeh-ba1755332/) · [Email](mailto:awsalgharaibeh@gmail.com)
